@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3f5a3c" />
+    <title>Fernanda | Cocina Tradicional</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>Fernanda</span>
+        </div>
+        <nav class="nav">
+          <a href="#resumen">Resumen</a>
+          <a href="#inventario">Inventario</a>
+          <a href="#movimientos">Movimientos</a>
+          <a href="#fernanda">Fernanda</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="card hero-main">
+          <span class="eyebrow">Cocina tradicional española</span>
+          <h1>Gestión inteligente de tu cocina con <span>Fernanda</span></h1>
+          <p class="lead">
+            Lleva el control de tus líquidos, granos y productos de aseo, sigue lo que se gasta y lo que
+            repones, y conoce al final del mes qué se ha consumido, qué está a punto de acabarse y qué debes
+            comprar otra vez.
+          </p>
+
+          <div class="stats" id="summary-cards"></div>
+        </div>
+
+        <aside class="card hero-side">
+          <div class="mini-panel">
+            <strong>Estado del mes</strong>
+            <p id="month-status-text">Todo está bajo control.</p>
+          </div>
+          <div class="mini-panel">
+            <strong>Qué destaca</strong>
+            <p id="month-highlight-text">Aún no hay alertas importantes.</p>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-bullet good"></span> Suficiente</div>
+            <div class="legend-item"><span class="legend-bullet warn"></span> Se está acabando</div>
+            <div class="legend-item"><span class="legend-bullet danger"></span> Necesita compra</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel-grid" id="resumen">
+        <article class="card form-card">
+          <h3>Añadir insumo</h3>
+          <form id="inventory-form">
+            <label>
+              Nombre
+              <input type="text" id="item-name" placeholder="Ej. Aceite de oliva" required />
+            </label>
+            <label>
+              Tipo
+              <select id="item-category">
+                <option value="liquidos">Líquidos</option>
+                <option value="granos">Granos</option>
+                <option value="aseo">Productos de aseo</option>
+              </select>
+            </label>
+            <label>
+              Cantidad actual
+              <input type="number" id="item-stock" min="0" step="0.1" value="1" required />
+            </label>
+            <label>
+              Unidad
+              <input type="text" id="item-unit" placeholder="Ej. litros, kilos, paquetes" required />
+            </label>
+            <label>
+              Mínimo recomendado
+              <input type="number" id="item-min" min="0" step="0.1" value="1" required />
+            </label>
+            <button class="primary-btn" type="submit">Guardar insumo</button>
+          </form>
+        </article>
+
+        <article class="card form-card">
+          <h3>Registrar movimiento</h3>
+          <form id="movement-form">
+            <label>
+              Insumo
+              <select id="movement-item" required></select>
+            </label>
+            <label>
+              Tipo de movimiento
+              <select id="movement-type">
+                <option value="consumo">Consumo</option>
+                <option value="reposicion">Reposición</option>
+              </select>
+            </label>
+            <label>
+              Cantidad
+              <input type="number" id="movement-amount" min="0.1" step="0.1" value="1" required />
+            </label>
+            <label>
+              Nota
+              <input type="text" id="movement-note" placeholder="Ej. Compra del viernes" />
+            </label>
+            <button class="secondary-btn" type="submit">Guardar movimiento</button>
+          </form>
+
+          <div class="catalog-wrapper">
+            <div class="catalog-header">
+              <strong>Compra diaria</strong>
+            </div>
+            <div class="catalog-grid" id="catalog-buttons"></div>
+          </div>
+        </article>
+
+        <article class="card form-card">
+          <h3>Resumen del mes</h3>
+          <div id="monthly-summary" class="summary-list"></div>
+        </article>
+
+        <article class="card form-card">
+          <h3>Qué hacer ahora</h3>
+          <ul class="todo-list" id="shopping-list"></ul>
+        </article>
+
+        <article class="card form-card">
+          <h3>Acciones rápidas</h3>
+          <div class="action-stack">
+            <button type="button" class="primary-btn" id="show-summary-btn">Ver resumen con Fernanda</button>
+            <button type="button" class="secondary-btn" id="show-low-stock-btn">Qué está acabándose</button>
+            <button type="button" class="danger-btn" id="clear-all-btn">Borrar todos los datos</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="spaces-section" id="inventario">
+        <div class="section-header">
+          <div>
+            <h2>Inventario</h2>
+            <p>Control por tipos: líquidos, granos y productos de aseo.</p>
+          </div>
+        </div>
+        <div class="spaces-grid" id="category-grid"></div>
+        <div id="inventory-table-container" class="inventory-table-wrap"></div>
+      </section>
+
+      <section class="activity-grid" id="movimientos">
+        <article class="card activity-card">
+          <h3>Consumidos este mes</h3>
+          <ul id="consumed-list" class="entry-list"></ul>
+        </article>
+        <article class="card activity-card">
+          <h3>Reposiciones</h3>
+          <ul id="replenished-list" class="exit-list"></ul>
+        </article>
+        <article class="card activity-card">
+          <h3>Últimos movimientos</h3>
+          <ul id="recent-list" class="vaccine-list"></ul>
+        </article>
+        <article class="card activity-card">
+          <h3>Necesita compra</h3>
+          <ul id="buy-list" class="vaccine-list"></ul>
+        </article>
+      </section>
+
+      <section class="card fernanda-panel" id="fernanda">
+        <div class="fernanda-header">
+          <div>
+            <span class="eyebrow fernanda-badge">Fernanda</span>
+            <h3>Asistente de cocina</h3>
+          </div>
+          <button class="mini-btn danger" id="delete-chat-btn" type="button">Borrar conversación</button>
+        </div>
+
+        <div id="fernanda-chat" class="fernanda-chat" aria-live="polite"></div>
+
+        <div class="prompt-buttons">
+          <button type="button" class="mini-btn prompt-btn" data-prompt="¿Qué se ha consumido este mes?">¿Qué se ha consumido?</button>
+          <button type="button" class="mini-btn prompt-btn" data-prompt="¿Qué está acabándose?">¿Qué está acabándose?</button>
+          <button type="button" class="mini-btn prompt-btn" data-prompt="¿Qué debo comprar?">¿Qué debo comprar?</button>
+          <button type="button" class="mini-btn prompt-btn" data-prompt="Haz un resumen del mes">Resumen del mes</button>
+        </div>
+
+        <form id="fernanda-form" class="fernanda-form">
+          <input type="text" id="fernanda-input" placeholder="Pregunta a Fernanda por un producto..." />
+          <button type="submit" class="primary-btn">Preguntar</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="quick-action-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quick-modal-title">
+        <div class="modal-header">
+          <h3 id="quick-modal-title">Registrar movimiento</h3>
+          <button type="button" class="mini-btn" id="close-quick-modal">Cerrar</button>
+        </div>
+        <label>
+          Cantidad
+          <input type="number" id="quick-action-amount" min="0.1" step="0.1" value="1" />
+        </label>
+        <label>
+          Nota
+          <input type="text" id="quick-action-note" placeholder="Ej. Cocina del día" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="primary-btn" id="confirm-quick-action">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
